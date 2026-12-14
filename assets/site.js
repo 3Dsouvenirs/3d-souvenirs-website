@@ -37,19 +37,4 @@
         element.textContent = String(new Date().getFullYear());
     });
 
-    const parameters = new URLSearchParams(window.location.search);
-    const designCode = parameters.get("design");
-
-    if (designCode) {
-        const interest = document.querySelector("#interest");
-        const message = document.querySelector("#message");
-
-        if (interest) {
-            interest.value = "An existing sample design";
-        }
-
-        if (message && !message.value) {
-            message.value = `I'm interested in sample design ${designCode}. Please send me more information.`;
-        }
-    }
 })();
