@@ -607,6 +607,95 @@ p {
     filter: drop-shadow(0 16px 17px rgba(7, 61, 104, 0.16));
 }
 
+.product-illustration {
+    position: relative;
+}
+
+.product-mark {
+    position: relative;
+    display: grid;
+    width: 188px;
+    height: 142px;
+    align-content: center;
+    justify-items: center;
+    border: 5px solid #fff;
+    border-radius: 24px;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: .08em;
+    text-align: center;
+    filter: drop-shadow(0 12px 12px rgba(7, 61, 104, .16));
+}
+
+.product-mark small {
+    font-size: .6rem;
+    letter-spacing: .14em;
+}
+
+.wood-mark {
+    border-color: #70401f;
+    border-radius: 15px;
+    color: #53361f;
+    background: linear-gradient(145deg, #f2d59e, #c8904e);
+    box-shadow: 9px 9px 0 #8b4b28;
+    transform: rotate(-3deg);
+}
+
+.metal-mark {
+    width: 150px;
+    height: 150px;
+    border: 8px double #173f62;
+    border-radius: 50%;
+    color: #173f62;
+    background: radial-gradient(circle at 32% 28%, #fff 0 5%, transparent 6%), linear-gradient(145deg, #f4c66b, #dceef5 52%, #65a5bd);
+}
+
+.acrylic-mark {
+    border-color: rgba(255,255,255,.9);
+    color: #174c74;
+    background: linear-gradient(145deg, rgba(255,255,255,.9), rgba(117,199,229,.75));
+    box-shadow: inset 0 0 0 5px rgba(69,151,187,.28), 0 10px 22px rgba(41,104,137,.16);
+}
+
+.wearable-mark {
+    width: 170px;
+    height: 150px;
+    border: 0;
+    border-radius: 0;
+    color: #173f62;
+    background: transparent;
+    font-size: 1rem;
+    text-shadow: 0 1px #fff;
+    filter: drop-shadow(0 12px 12px rgba(7, 61, 104, .16));
+}
+
+.wearable-mark::before,
+.wearable-mark::after {
+    position: absolute;
+    z-index: -1;
+    display: grid;
+    width: 68px;
+    height: 68px;
+    border: 5px solid #fff;
+    border-radius: 50%;
+    content: "";
+    background: #f4aa4d;
+}
+
+.wearable-mark::before {
+    left: 4px;
+    top: 24px;
+}
+
+.wearable-mark::after {
+    right: 4px;
+    top: 24px;
+    border-radius: 18px 18px 28px 28px;
+    background: #d95442;
+}
+
 .product-image.landscape img {
     width: min(100%, 315px);
 }
