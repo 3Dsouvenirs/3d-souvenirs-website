@@ -1883,3 +1883,75 @@ p {
         animation-iteration-count: 1 !important;
     }
 }
+
+
+/* Curated wholesale landing page */
+.hero-brand-card {
+    display: flex;
+    min-height: 430px;
+    padding: clamp(28px, 5vw, 58px);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 34px;
+    color: var(--blue-950);
+    background: radial-gradient(circle at 78% 15%, rgba(251,117,12,.18), transparent 28%), linear-gradient(145deg, #eff8ff 0%, #ffffff 52%, #fff2e5 100%);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+}
+.hero-card-label {
+    color: var(--blue-800);
+    font-size: .78rem;
+    font-weight: 850;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+.hero-card-mark {
+    display: grid;
+    width: 116px;
+    height: 116px;
+    margin: 28px 0 22px;
+    place-items: center;
+    border: 5px solid var(--orange-500);
+    border-radius: 50%;
+    color: white;
+    background: var(--blue-800);
+    box-shadow: 0 12px 28px rgba(7,83,154,.2);
+    font-size: 3.2rem;
+    font-weight: 900;
+    letter-spacing: -.08em;
+}
+.hero-brand-card strong { color: var(--ink); font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.12; }
+.hero-brand-card > span:last-child { margin-top: 12px; color: var(--muted); }
+.style-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.style-card { min-height: 202px; padding: 25px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: var(--shadow-sm); }
+.style-card > span {
+    display: inline-grid; width: 34px; height: 34px; margin-bottom: 17px;
+    place-items: center; border-radius: 50%; color: var(--blue-800);
+    background: var(--blue-100); font-size: .77rem; font-weight: 850;
+}
+.style-card h3 { margin-bottom: 8px; font-size: 1.12rem; }
+.style-card p { margin-bottom: 0; font-size: .94rem; }
+.style-footnote { margin: 26px 0 0; text-align: center; }
+.design-section .section-heading p:not(.eyebrow) { max-width: 650px; }
+.design-scroll {
+    display: grid; grid-auto-columns: minmax(250px, 310px); grid-auto-flow: column; gap: 20px;
+    overflow-x: auto; padding: 8px 2px 22px; scroll-snap-type: x mandatory;
+    scrollbar-color: var(--blue-700) var(--blue-100);
+}
+.design-card { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: white; box-shadow: var(--shadow-sm); scroll-snap-align: start; }
+.design-card img { width: 100%; height: 270px; object-fit: contain; background: #f5f7f9; }
+.design-card > div { padding: 20px 22px 22px; }
+.design-card > div > span { color: var(--orange-600); font-size: .72rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+.design-card h3 { margin: 6px 0 3px; font-size: 1.18rem; }
+.design-card p { margin: 0; font-size: .9rem; }
+.scroll-hint { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+@media (max-width: 900px) { .style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) {
+    .hero-brand-card { min-height: 330px; border-radius: 24px; }
+    .style-grid { grid-template-columns: 1fr; }
+    .style-card { min-height: 0; }
+    .design-scroll { grid-auto-columns: minmax(78vw, 300px); gap: 14px; }
+    .design-card img { height: 250px; }
+}
