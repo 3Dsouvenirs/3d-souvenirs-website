@@ -88,6 +88,7 @@
                 <nav class="gallery-jump" aria-label="Jump to a product category">
                     <a href="#stickers">View 3-inch flip stickers</a>
                     <a href="#magnets">View 3.75 × 3-inch magnets</a>
+                    <a href="#round-magnets">See 76 mm round magnets</a>
                     <a href="/#contact">Request a custom design</a>
                 </nav>
             </div>
@@ -133,6 +134,23 @@
                 </div>
 
                 <div class="gallery-grid" data-gallery="magnets"></div>
+            </div>
+        </section>
+
+        <section class="gallery-section" id="round-magnets" aria-labelledby="round-magnets-title">
+            <div class="shell">
+                <div class="gallery-section-heading">
+                    <div>
+                        <p class="eyebrow">Round lenticular designs</p>
+                        <h2 id="round-magnets-title">76 mm round magnets</h2>
+                        <p>
+                            These samples show artwork for our round lenticular magnets.
+                            The finished lens adds depth or image changes as the magnet is tilted.
+                        </p>
+                    </div>
+                    <span class="gallery-count">8 designs</span>
+                </div>
+                <div class="gallery-grid" data-gallery="round-magnets"></div>
             </div>
         </section>
 
@@ -208,10 +226,22 @@
             ["FM-208", "Summit Bears Magnet", "summit_bears.gif"],
             ["FM-209", "Tip-Top House Magnet", "tiptop_house.gif"],
             ["FM-210", "Bear Cub Flip Magnet", "flip_cub.gif"]
+        ],
+        roundMagnets: [
+            ["", "White Mountains Bigfoot", "lenticular-bigfoot.webp", "White Mountains Bigfoot artwork for a round lenticular magnet.", 484, 484],
+            ["", "White Mountains Black Bear", "lenticular-black-bear.webp", "Black bear artwork for a White Mountains round lenticular magnet.", 485, 485],
+            ["", "Granite State Railway Bear Car", "lenticular-bear-car.webp", "A bear riding a rail car on a Granite State Railway round magnet design.", 484, 484],
+            ["", "Conway Scenic Railroad Train and Bear", "lenticular-train-bear.webp", "A Conway Scenic Railroad train with a bear beside the track, on a round magnet design.", 485, 486],
+            ["", "White Mountains Moose in Fall", "lenticular-moose-fall.webp", "A moose among autumn trees in a White Mountains round lenticular magnet design.", 484, 484],
+            ["", "Conway Scenic Railroad Station", "lenticular-conway-station.webp", "The Conway Scenic Railroad station with mountain scenery on a round magnet design.", 484, 484],
+            ["", "White Mountains Bull Moose", "lenticular-bull-moose.webp", "A bull moose with the White Mountains behind it on a round magnet design.", 485, 485],
+            ["", "Granite State Railway Santa Express", "lenticular-santa-express.webp", "A Christmas Santa Express train design for Granite State Railway.", 484, 484]
         ]
     };
 
-    function galleryCard([code, name, file]) {
+    function galleryCard([code, name, file, alt, width = 900, height = 900]) {
+        const inquiryTarget = code || name;
+        const cardLabel = code || "76 mm round magnet";
         return `
             <article class="gallery-card">
                 <div class="gallery-image">
@@ -219,22 +249,22 @@
                     <img
                         data-src="./${file}"
                         data-file="${file}"
-                        width="900"
-                        height="900"
+                        width="${width}"
+                        height="${height}"
                         loading="lazy"
                         decoding="async"
-                        alt="Animated preview of ${name}"
+                        alt="${alt || `Animated preview of ${name}`}"
                     >
                 </div>
                 <div class="gallery-card-info">
                     <div>
-                        <div class="gallery-code">${code}</div>
+                        <div class="gallery-code">${cardLabel}</div>
                         <div class="gallery-name">${name}</div>
                     </div>
                     <a
                         class="gallery-inquire"
-                        href="/?design=${encodeURIComponent(code)}#contact"
-                        aria-label="Ask about ${code}, ${name}"
+                        href="/?design=${encodeURIComponent(inquiryTarget)}#contact"
+                        aria-label="Ask about ${code ? `${code}, ` : ""}${name}"
                         title="Ask about this design"
                     >→</a>
                 </div>
